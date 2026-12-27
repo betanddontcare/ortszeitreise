@@ -206,8 +206,8 @@ de:{marka:'<span class="de"><img src="ikona.svg" alt="">ORTSZEITREISE</span>',fi
  dalej:'Auf der Karte zeigen',zmien:'Auswahl ändern',gm:'Gemeinde ',pw:'Powiat ',dz:'Ortsteil, ',wstecz:'Zurück',brak:'Diesen Namen gibt es in dieser Region nicht.',bud:'Diesen Teil der Karte bauen wir gerade auf.',film:'Film: ',heute:'heute ',
  kiedy:'Bestellungen starten in Kürze',pozniej:'Bestellungen für diesen Film starten in Kürze.',startuje:'',dziala:'Ortszeitreise ist gestartet',odswiez:'Seite neu laden',
  dni:n=>n===1?'Tag':'Tage',j:['Std.','Min.','Sek.'],mapy:'Karten: <a href="https://www.openstreetmap.org/copyright">©\u00a0OpenStreetMap-Mitwirkende</a>',
- muzWl:'Musik einschalten',muzWyl:'Musik ausschalten',stop:'Film anhalten',graj:'Film abspielen',pelny:'Film im Vollbild',zamknij:'Schließen',powiadom:'Zum Start benachrichtigen',
- podpisy:{miejscowosc:{pion:'Im Trailer: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle und Frombork (Frauenburg). Texte im Film: Polnisch.',poziom:'Im Trailer: Braniewo (Braunsberg). Texte im Film: Polnisch.'},biznes:'Im Trailer: Petrochemia Płock und die Nikolaus-Kopernikus-Universität Thorn. Beispielfilme aus öffentlichen Quellen, ohne Beteiligung der Unternehmen. Texte im Film: Polnisch.',zyciorys:'Im Trailer: ein Beispielfilm über eine fiktive Person, Halina Brzozowska, geb.\u00a01934. Texte im Film: Polnisch.'},
+ muzWl:'Musik einschalten',muzWyl:'Musik ausschalten',dzwWl:'Ton einschalten',dzwWyl:'Ton ausschalten',stop:'Film anhalten',graj:'Film abspielen',pelny:'Film im Vollbild',zamknij:'Schließen',powiadom:'Zum Start benachrichtigen',
+ podpisy:{miejscowosc:'Im Trailer: Braunsberg, Grüssau, Frauenburg, Lagow, Rowe, Ceynowa, Płock und Thorn',biznes:'Im Trailer: Petrochemia Płock und die Nikolaus-Kopernikus-Universität Thorn. Beispielfilme aus öffentlichen Quellen, ohne Beteiligung der Unternehmen. Texte im Film: Polnisch.',zyciorys:'Im Trailer: ein Beispielfilm über eine fiktive Person, Halina Brzozowska, geb.\u00a01934. Texte im Film: Polnisch.'},
  projekt:['Über das Projekt',`<div class="autor"><video src="klipy/autor.mp4" poster="klipy/autor.jpg" muted loop playsinline ${spokoj.matches?'':'autoplay'} preload="auto" width="480" height="634" aria-label="Igor Betkier, animiertes Porträt"></video><p class="pytania">Wie alt ist die Straße, auf der Sie jeden Tag fahren? Was war dort, wo Ihr Haus steht, bevor es jemand baute?</p></div>
 <p>Mit Straßen beschäftige ich mich seit Beginn meiner Laufbahn. Meine ersten beruflichen Schritte machte ich als Offizier in der Militärischen Transportkommandantur. Danach promovierte ich an der Technischen Universität Warschau über Routen für schwere Fahrzeuge und für solche, die auf keine gewöhnliche Straße passen. Heute befasse ich mich an der Militärtechnischen Akademie in Warschau mit Verkehr im weitesten Sinne, vom Leihfahrrad bis zum autonomen unbemannten Luftfahrzeug.</p>
 <p>Für Ortszeitreise nehme ich eine Militärkarte aus der Zeit vor dem Krieg, passe sie an die heutigen Straßen an und drehe die Uhr zurück, bis nur Wald, Fluss und Lichtung übrig sind. Dann lasse ich die Zeit wieder vorwärtslaufen. 1361 erlaubt König Kasimir der Große, unterhalb der Burg in Lanckorona eine Stadt zu gründen. 1922 erreicht die Eisenbahn Chałupy auf der Halbinsel Hel. Jeder Ort hat so ein Jahr, auch Ihrer.</p>
@@ -367,25 +367,30 @@ function tik(raz){
  if($('l-0')){$('l-0').textContent=d;$('e-0').textContent=q.dni(d);[g,m,s%60].forEach((v,i)=>{$('l-'+(i+1)).textContent=dwie(v)})}
  zegar=setTimeout(tik,1000-(Date.now()%1000)+20)}
 
-// ---------------------------------------------------------------- zwiastuny (muzyka tylko po kliknięciu: przeglądarki nie pozwalają na dźwięk bez gestu)
+// ---------------------------------------------------------------- zwiastuny (dźwięk tylko po kliknięciu: przeglądarki nie pozwalają na niego bez gestu)
 const kino=$('kino'),wideo=$('wideo'),muzyka=$('muzyka'),pionowy=matchMedia('(max-aspect-ratio: 1/1)');
-const ZW={miejscowosc:{pion:'zwiastun_9x16',poziom:'zwiastun_16x9'},biznes:{pion:'zwiastun_biznes_9x16',poziom:'zwiastun_biznes_16x9'},zyciorys:{pion:'zwiastun_zyciorys_9x16'}};
+const ZWM={de:'ortszeitreise',};      // główny zwiastun ma własną wersję w każdym języku i własny dźwięk (lektor)
+const ZW={miejscowosc:{pion:l=>`zwiastun_${ZWM[l]}_9x16`,poziom:l=>`zwiastun_${ZWM[l]}_16x9`,dzwiek:true},biznes:{pion:'zwiastun_biznes_9x16',poziom:'zwiastun_biznes_16x9'},zyciorys:{pion:'zwiastun_zyciorys_9x16'}};
 let zw=null,muzykaWl=false;wideo.muted=true;wideo.defaultMuted=true;
-function przyciski(){const q=t(),g=!wideo.paused;$('b-pauza').innerHTML=g?PAUZA:GRAJ;$('b-pauza').setAttribute('aria-label',g?q.stop:q.graj);$('b-pelny').setAttribute('aria-label',q.pelny);$('b-zamknij').setAttribute('aria-label',q.zamknij);
- $('b-muzyka').innerHTML=ik('<path d="M11 5 6 9H3v6h3l5 4z"/>'+(muzykaWl?'<path d="M15.500 8.500a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>':'<path d="m22 9-6 6M16 9l6 6"/>'))+`<span>${muzykaWl?q.muzWyl:q.muzWl}</span>`;$('b-muzyka').dataset.wl=muzykaWl?'1':'0'}
+const swoj=()=>!!(zw&&ZW[zw].dzwiek);
+function przyciski(){const q=t(),g=!wideo.paused,gra=swoj()?!wideo.muted:muzykaWl;$('b-pauza').innerHTML=g?PAUZA:GRAJ;$('b-pauza').setAttribute('aria-label',g?q.stop:q.graj);$('b-pelny').setAttribute('aria-label',q.pelny);$('b-zamknij').setAttribute('aria-label',q.zamknij);
+ $('b-muzyka').innerHTML=ik('<path d="M11 5 6 9H3v6h3l5 4z"/>'+(gra?'<path d="M15.500 8.500a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>':'<path d="m22 9-6 6M16 9l6 6"/>'))+`<span>${swoj()?gra?q.dzwWyl:q.dzwWl:gra?q.muzWyl:q.muzWl}</span>`;$('b-muzyka').dataset.wl=gra?'1':'0'}
 function graj(){const p=wideo.play();if(p&&p.catch)p.catch(przyciski)}
+function grajZDzwiekiem(){wideo.muted=false;const p=wideo.play();if(p&&p.catch)p.catch(()=>{wideo.muted=true;graj();przyciski()})}
 function grajMuzyke(){const p=muzyka.play();if(p&&p.catch)p.catch(()=>{muzykaWl=false;przyciski()})}
 function wersja(){if(!zw)return;const w=ZW[zw],v=w.poziom&&!pionowy.matches?'poziom':'pion',q=t().podpisy[zw];kino.classList.toggle('poziom',v==='poziom');$('podpis').textContent=typeof q==='string'?q:q[v];
- const src=`wideo/${w[v]}.mp4`;if(wideo.getAttribute('src')!==src){wideo.poster=`wideo/${w[v].replace('zwiastun','plakat')}.jpg`;wideo.src=src}graj();przyciski()}
+ const plik=typeof w[v]==='function'?w[v](S.lang):w[v],src=`wideo/${plik}.mp4`;if(wideo.getAttribute('src')!==src){wideo.poster=`wideo/${plik.replace('zwiastun','plakat')}.jpg`;wideo.src=src}
+ if(w.dzwiek)grajZDzwiekiem();else{wideo.muted=true;graj()}przyciski()}
 function otworz(d){if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 function zamknij(d){if(d.close)d.close();else d.removeAttribute('open')}
 function pokazZwiastun(k){zw=k;otworz(kino);wersja()}
-kino.addEventListener('close',()=>{wideo.pause();muzyka.pause();muzykaWl=false;zw=null});
+kino.addEventListener('close',()=>{wideo.pause();wideo.muted=true;muzyka.pause();muzykaWl=false;zw=null});
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d&&!d.matches('.arkusz'))zamknij(d)});
-wideo.addEventListener('play',przyciski);wideo.addEventListener('pause',przyciski);
+for(const z of ['play','pause','volumechange'])wideo.addEventListener(z,przyciski);
 if(pionowy.addEventListener)pionowy.addEventListener('change',wersja);
 $('b-pauza').addEventListener('click',()=>{if(wideo.paused){graj();if(muzykaWl)grajMuzyke()}else{wideo.pause();muzyka.pause()}});
-$('b-muzyka').addEventListener('click',()=>{muzykaWl=!muzykaWl;if(muzykaWl){grajMuzyke();if(wideo.paused)graj()}else muzyka.pause();przyciski()});
+$('b-muzyka').addEventListener('click',()=>{if(swoj()){wideo.muted=!wideo.muted;if(wideo.paused)graj();return}
+ muzykaWl=!muzykaWl;if(muzykaWl){grajMuzyke();if(wideo.paused)graj()}else muzyka.pause();przyciski()});
 $('b-pelny').addEventListener('click',()=>{try{if(wideo.requestFullscreen)wideo.requestFullscreen().catch(()=>{});else if(wideo.webkitEnterFullscreen)wideo.webkitEnterFullscreen()}catch(e){}});
 $('b-zamknij').addEventListener('click',()=>zamknij(kino));
 
