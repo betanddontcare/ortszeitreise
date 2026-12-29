@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ortszeitreise – Ihr Dorf. Seine Geschichte. In 3D.</title>
-<meta name="description" content="Ein 3D-Film über die Geschichte Ihres Gebäudes, Ihres Ortes, Ihrer Firma oder Ihrer Gemeinde. Auch für Orte in Ermland, Masuren, Pommern und Schlesien. Bestellungen starten in Kürze.">
+<meta name="description" content="Ein 3D-Film über die Geschichte Ihrer Adresse, Ihres Ortes, Ihrer Firma oder Ihrer Gemeinde. Auch für Orte in Ermland, Masuren, Pommern und Schlesien. Bestellungen starten in Kürze.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ortszeitreise">
 <meta property="og:title" content="Ortszeitreise – Ihr Dorf. Seine Geschichte. In 3D.">
-<meta property="og:description" content="Ihr Gebäude, Ihr Ort, Ihre Firma oder Ihre Gemeinde: ein 3D-Film, in dem die Jahre laufen und Häuser wachsen.">
+<meta property="og:description" content="Ihre Adresse, Ihr Ort, Ihre Firma oder Ihre Gemeinde: ein 3D-Film, in dem die Jahre laufen und Häuser wachsen.">
 <meta property="og:url" content="https://ortszeitreise.de/">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://ortszeitreise.de/obrazy/og.jpg">
@@ -236,11 +236,11 @@ const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 const T={
 de:{marka:'<span class="de"><img src="ikona.svg" alt="">ORTSZEITREISE</span>',firma_:'Ortszeitreise',start:'Ortszeitreise – Startseite',stopka:'<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>',strona:'Ortszeitreise – Ihr Dorf. Seine Geschichte. In 3D.',menu:'Info',h1:'Welche Geschichte möchten Sie sehen?',
  pl:'Polen',de:'Deutschland',ile:n=>n.toLocaleString('de-DE')+' Orte',krajDe:'wir beginnen mit Nordrhein-Westfalen',krajPl:'auch mit deutschem Ortsnamen',ktory:'Deutschland oder Polen?',zwiastun:'Trailer ansehen',zwKrotko:'Trailer',
- f:{budynek:'Ihr Gebäude',miejscowosc:'Ihr Ort',firma:'Ihre Firma / Ihre Einrichtung',gmina:'Ihre Gemeinde',zyciorys:'Lebensgeschichte'},
- fi:{budynek:'Ihr<br>Gebäude',miejscowosc:'Ihr<br>Ort',firma:'Ihre Firma<br>Ihre Einrichtung',gmina:'Ihre<br>Gemeinde'},
- k:{budynek:'Was vorher an dieser Stelle war und was ringsum geschah.',miejscowosc:'Von der ersten Erwähnung bis heute.',firma:'Vom ersten Standort bis heute.',gmina:'Alle Orte in einem Film.'},
+ f:{budynek:'Ihre Adresse',miejscowosc:'Ihr Ort',firma:'Ihre Firma / Ihre Einrichtung',gmina:'Ihre Gemeinde',zyciorys:'Lebensgeschichte'},
+ fi:{budynek:'Ihre<br>Adresse',miejscowosc:'Ihr<br>Ort',firma:'Ihre Firma<br>Ihre Einrichtung',gmina:'Ihre<br>Gemeinde'},
+ k:{budynek:'Was an dieser Stelle geschah, bevor Ihr Haus stand.',miejscowosc:'Von der ersten Erwähnung bis heute.',firma:'Vom ersten Standort bis heute.',gmina:'Alle Orte in einem Film.'},
  o:{miejscowosc:'Von der ersten Erwähnung bis heute. Häuser, Straßen und Wälder verändern sich im 3D-Modell, und jedes Ereignis spielt dort, wo es wirklich war.',
-  budynek:'Ein einziger Platz, den ganzen Film lang: was vorher hier war, wann das Gebäude entstand und was ringsum geschah.',firma:'Vom ersten Standort bis heute. Für Betriebe, Schulen, Vereine, Pfarreien und Museen: zum Jubiläum, für die Website oder eine Ausstellung.',
+  budynek:'Ein einziger Platz, den ganzen Film lang: was vorher hier war, wann das Haus entstand und was ringsum geschah. Auch für neue Häuser, Wohnblocks und leere Grundstücke.',firma:'Vom ersten Standort bis heute. Für Betriebe, Schulen, Vereine, Pfarreien und Museen: zum Jubiläum, für die Website oder eine Ausstellung.',
   gmina:'Alle Orte der Gemeinde in einem Film. Die Kamera fliegt von Ort zu Ort, die Zähler zeigen die ganze Gemeinde.',
   zyciorys:'Der Weg eines Menschen auf echten Karten: Elternhaus, Schule, Arbeit, Reisen. Ein paar Seiten Erinnerungen genügen.'},
  p:{miejscowosc:'Ort oder Ortsteil',budynek:'Ort',firma:'Ort, an dem sie ihren Sitz hat',gmina:'Gemeinde',zyciorys:'Geburtsort'},adres:'Straße und Hausnummer',adresP:'zum Beispiel Hauptstraße 7',nazwa:'Name der Firma oder Einrichtung',osoba:'Vor- und Nachname',
@@ -360,7 +360,7 @@ const zwiastunFilmu=()=>({zyciorys:'zyciorys',firma:'biznes',miejscowosc:'miejsc
 const pokaz=(p,krotko)=>p?`<button class="drugi" id="zwiastun" data-zw="${p}">${GRAJ}${krotko?t().zwKrotko:t().zwiastun}</button>`:'';
 const licznik=()=>S.lang!=='pl'||poStarcie?`<p class="wkrotce">${poStarcie?t().dziala:t().kiedy}</p>`:`<p class="wkrotce">${t().kiedy}</p><div class="licznik" role="timer" aria-live="off"><div><b id="l-0"></b><span id="e-0"></span></div>${t().j.map((e,i)=>`<div><b id="l-${i+1}"></b><span>${e}</span></div>`).join('')}</div>`;
 const powiad=()=>`<button class="glowny" id="b-nl">${t().powiadom}</button>`;
-function adres(){return S.krok<2||!S.film?'#/':S.film==='firma'?'#/biznes':'#/'+S.film}     // „#/biznes” i „#/zyciorys” – te same adresy co w portalu usługi
+function adres(){return S.krok<2||!S.film?'#/':'#/'+(({firma:'biznes',budynek:'adres'})[S.film]||S.film)}     // „#/biznes” i „#/zyciorys” – te same adresy co w portalu usługi
 const migawka=()=>({...S,obok:null});
 function ustaw(z,hist='push'){
  const krok=S.krok;S={...S,...z};if(hist==='push')S.gl=(S.gl||0)+1;
@@ -469,11 +469,11 @@ const KRZYZ='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 function pokazProjekt(){const[n,x]=t().projekt;$('projekt').innerHTML=`<div class="glowka"><div><h2 id="p-tytul">${n}</h2></div><button class="wstecz" data-zamknij aria-label="${t().zamknij}">${KRZYZ}</button></div>${x}`;otworz($('projekt'));$('projekt').scrollTop=0}
 $('projekt').addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))zamknij($('projekt'))});
 $('projekt').addEventListener('close',()=>{if(/^#\/o-projekcie/.test(location.hash))try{history.replaceState(migawka(),'',location.pathname+location.search+adres())}catch(e){}});
-function zAdresu(){                                           // „#/budynek”, „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
+function zAdresu(){                                           // „#/adres” (dawniej „#/budynek”), „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
  const h=location.hash;
  if(/^#\/newsletter\//.test(h)){newsletterZLinku();return}
  if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
- const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=a==='biznes'?'firma':a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
+ const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=({biznes:'firma',adres:'budynek'})[a]||a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
  for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);
  ustaw({...S0,lang:S.lang,...z},'replace')}
 addEventListener('popstate',e=>{if(e.state&&e.state.krok){for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);const l=S.lang;S={...S0,...e.state,lang:l};S.obok=obokMiejsca(S.miejsce);odswiez(true)}else zAdresu()});
