@@ -1,6 +1,6 @@
 # ortszeitreise.de
 
-Startseite von Ortszeitreise: „Welche Geschichte möchten Sie sehen?“ – vier Filme mit kurzen Vorschauen: Ihr Gebäude, Ihr Ort,
+Startseite von Ortszeitreise: „Welche Geschichte möchten Sie sehen?“ – vier Filme mit kurzen Vorschauen: Ihre Adresse, Ihr Ort,
 Ihre Firma oder Einrichtung, Ihre Gemeinde. Danach Land (Deutschland oder Polen), ein kurzes Formular und der Ort auf der Karte.
 Die Suche kennt auch die früheren deutschen Namen von Orten in Polen.
 
